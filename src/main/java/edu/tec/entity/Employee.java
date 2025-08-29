@@ -15,48 +15,43 @@ import lombok.*;
 public class Employee {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "employee_id")
     private Long id;
 
     // ----- Personal Details -----
-    @NotBlank(message = "Full name is required")
-    @Column(nullable = false)
+    @Column(name = "full_name", nullable = false)
     private String fullName;
 
+    @Column(name = "profile_picture_url")
     private String profilePicture;
 
-    @NotBlank(message = "Personal phone number is required")
-    @Pattern(regexp = "^[0-9]{10}$", message = "Phone number must be 10 digits")
-    @Column(nullable = false)
+    @Column(name = "personal_phone", nullable = false)
     private String personalPhone;
 
-    @Email(message = "Invalid email format")
-    @NotBlank(message = "Personal email is required")
-    @Column(nullable = false, unique = true)
+    @Column(name = "personal_email", nullable = false, unique = true)
     private String personalEmail;
 
-    @NotBlank(message = "Emergency contact name is required")
+    @Column(name = "emergency_contact_name")
     private String emergencyContactName;
 
-    @NotBlank(message = "Emergency contact number is required")
-    @Pattern(regexp = "^[0-9]{10}$", message = "Emergency contact number must be 10 digits")
+    @Column(name = "emergency_contact_number")
     private String emergencyContactNumber;
 
-    @NotBlank(message = "Permanent address is required")
+    @Column(name = "permanent_address")
     private String permanentAddress;
 
-    @NotBlank(message = "Current address is required")
+    @Column(name = "current_address")
     private String currentAddress;
 
-    @Email(message = "Invalid email format")
-    @Column(nullable = false, unique = true)
+    @Column(name = "official_email", nullable = false, unique = true)
     private String officialEmail;
 
+    @Column(name = "official_phone")
     private String officialPhone; // optional
 
-    @Column(nullable = false)
+    @Column(name = "designation", nullable = false)
     private String designation;
 
-    @Column(nullable = false)
+    @Column(name = "department", nullable = false)
     private String department;
 }
